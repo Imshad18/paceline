@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
+<title>__TITLE__</title>
+<meta name="claude:search" content="Paceline is a 3D forest driving game. Drive an oxblood shooting brake around a dirt loop through a dense autumn forest and light twelve roadside lanterns against the clock. Photoreal look with light shafts, falling leaves, live reflections, three kinds of light and a photo mode. Works with an Xbox controller, touch or keyboard.">
+<style>
+@font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
+*{box-sizing:border-box;margin:0;-webkit-tap-highlight-color:transparent}
+:root{--ink:#0d0a08;--snow:#fff;--amber:#ff9d1c;--red:#e5261f;--dim:rgba(255,255,255,.66)}
+html,body{height:100%;overflow:hidden;background:var(--ink);color:var(--snow);font:500 16px/1.3 Archivo,system-ui,sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;overscroll-behavior:none}
+#gl{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:none}
+[hidden]{display:none!important}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;touch-action:manipulation;text-align:left}
+button:focus{outline:0}
+/* wordmark: expanded black italic, split by one ray of lantern light */
+.mark{margin-left:.03em;position:relative;display:block;width:fit-content;font-weight:900;font-stretch:125%;font-size:var(--m);line-height:.8;letter-spacing:-.045em;transform:skewX(-9deg);transform-origin:0 100%;padding-right:.06em}
+.mark span{display:block;-webkit-mask:linear-gradient(176.2deg,#000 calc(54% - .018em),transparent 0,transparent calc(54% + .018em),#000 0);mask:linear-gradient(176.2deg,#000 calc(54% - .018em),transparent 0,transparent calc(54% + .018em),#000 0);padding:.06em .05em .06em 0}
+.mark::after{content:"";position:absolute;left:56%;right:-.62em;top:50%;height:.036em;background:var(--amber);transform:rotate(-3.8deg);transform-origin:0 50%}
+.menu{display:grid;gap:3px;width:min(400px,100%)}
+.menu button{position:relative;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:48px;padding:0 20px 0 18px;font-weight:700;font-stretch:112%;font-size:18px;color:var(--snow);background:rgba(13,10,8,.52);transition:padding .12s,background .12s}
+.menu button b{font-weight:600;font-stretch:100%;font-size:16px;color:var(--amber);white-space:nowrap}
+.menu button:hover,.menu button:focus{background:var(--snow);color:var(--ink);padding-left:28px}.menu button:hover b,.menu button:focus b{color:#a4480a}
+.menu button.main{min-height:60px;font-size:25px;font-weight:900;font-stretch:125%;background:var(--amber);color:var(--ink)}.menu button.main:hover,.menu button.main:focus{background:var(--snow)}
+.hint{display:flex;flex-wrap:wrap;gap:6px 20px;font-size:15px;color:var(--dim)}.hint i{font-style:normal;font-weight:800;color:var(--snow);margin-right:7px}
+.padonly{display:none}body.pad .padonly{display:flex}body.pad .keyonly{display:none}
+#load{position:fixed;inset:0;background:var(--ink);display:flex;flex-direction:column;justify-content:flex-end;padding:clamp(24px,5vw,72px);z-index:9;transition:opacity .8s;--m:min(calc(108vw/__LEN__),210px)}#load.gone{opacity:0;pointer-events:none}
+#load p{margin:34px 0 12px;color:var(--dim)}#load u{display:block;height:3px;background:rgba(255,255,255,.16)}#bar{display:block;height:100%;width:0;background:var(--amber)}
+#title,#pause{position:fixed;inset:0;display:flex;flex-direction:column;justify-content:space-between;gap:20px;padding:max(clamp(22px,4.6vh,56px),env(safe-area-inset-top)) clamp(20px,4.4vw,80px) max(clamp(18px,3.6vh,40px),env(safe-area-inset-bottom));pointer-events:none}#title button,#pause button{pointer-events:auto}
+#title{--m:min(calc(84vw/__LEN__),176px);background:linear-gradient(90deg,rgba(13,10,8,.66),transparent 46%),linear-gradient(0deg,rgba(13,10,8,.6),transparent 30%)}
+#title p.tag{margin-top:26px;font-size:clamp(17px,1.5vw,22px);font-weight:500;max-width:30ch}.low{display:grid;gap:18px}
+#pause{--m:46px;background:rgba(13,10,8,.74);justify-content:center;gap:26px;overflow:auto}
+#hud,#tools,#touch,#photo{display:none}body[data-mode=drive] #hud{display:block}body[data-mode=drive] #tools{display:flex}body.pad #tools{display:none!important}
+#hud{position:fixed;inset:0;pointer-events:none;text-shadow:0 0 12px rgba(13,10,8,.55)}
+#clock{position:absolute;left:max(32px,env(safe-area-inset-left));top:max(26px,env(safe-area-inset-top))}#time{font-weight:800;font-stretch:88%;font-size:44px;line-height:1;font-variant-numeric:tabular-nums;letter-spacing:-.01em}#best{font-size:16px;color:var(--dim);margin-top:5px;font-variant-numeric:tabular-nums;min-height:21px}
+#pips{display:flex;gap:4px;margin-top:9px}#pips i{width:15px;height:6px;background:rgba(255,255,255,.28);transform:skewX(-20deg)}#pips i.lit{background:var(--amber)}#pips i.now{background:var(--snow)}
+#map{position:absolute;left:26px;bottom:24px;width:176px;height:176px}
+#dash{position:absolute;right:34px;bottom:26px;width:232px;height:176px}#dash svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}#dash path{fill:none;stroke-width:9}
+#spd{position:absolute;right:28px;bottom:32px;font-weight:800;font-stretch:80%;font-size:100px;line-height:.74;letter-spacing:-.035em;font-variant-numeric:tabular-nums}#unit{position:absolute;right:30px;bottom:0;font-size:16px;font-weight:600;color:var(--dim)}#gear{position:absolute;right:88px;bottom:-1px;font-weight:900;font-size:19px;line-height:21px;min-width:24px;text-align:center;background:var(--snow);color:var(--ink);text-shadow:none}
+#say{position:absolute;left:0;right:0;top:19%;text-align:center;opacity:0}#say b{display:block;font-weight:900;font-stretch:125%;font-size:clamp(28px,4.4vw,64px);line-height:1;letter-spacing:-.03em;transform:skewX(-9deg)}#say span{display:block;margin-top:8px;font-size:24px;font-weight:700;font-stretch:88%;font-variant-numeric:tabular-nums;color:var(--amber)}#say.in{animation:say 2.4s both}@keyframes say{0%{opacity:0;transform:translateX(-26px)}9%,76%{opacity:1;transform:none}100%{opacity:0}}
+#tools{position:fixed;right:max(26px,env(safe-area-inset-right));top:max(22px,env(safe-area-inset-top));gap:4px}#tools button,#photo button{width:48px;height:48px;display:grid;place-items:center;background:rgba(13,10,8,.55)}#tools button:hover,#photo button:hover{background:var(--snow);color:var(--ink)}svg.ic{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2}
+body[data-mode=photo] #photo{display:flex;gap:4px;position:fixed;left:26px;bottom:max(24px,env(safe-area-inset-bottom))}#photo #bBack{width:auto;padding:0 20px;font-weight:700}
+@media(pointer:coarse){body[data-mode=drive]:not(.pad) #touch{display:block}.keyonly{display:none}
+#pad{position:fixed;left:0;bottom:0;width:50%;height:48%;touch-action:none}#pad span{position:absolute;left:28px;bottom:46px;width:min(188px,86%);height:64px;background:rgba(13,10,8,.42);border:2px solid rgba(255,255,255,.4)}#knob{position:absolute;left:calc(28px + min(188px,86%)/2 - 30px);bottom:46px;width:60px;height:64px;background:var(--snow)}#knob::after{content:"";position:absolute;inset:16px 26px;border:solid var(--ink);border-width:0 2px}
+.ped{position:fixed;touch-action:none;background:rgba(13,10,8,.46);border:2px solid rgba(255,255,255,.5);font-weight:800;font-stretch:112%;text-align:center;font-size:16px}.ped.on{background:var(--snow);color:var(--ink)}#tGas{right:20px;bottom:36px;width:80px;height:138px}#tGas.on{background:var(--amber)}#tBrk{right:108px;bottom:36px;width:80px;height:88px}#tHand{right:108px;bottom:132px;width:80px;height:42px;font-size:15px}
+#map{left:14px;top:112px;bottom:auto;width:104px;height:104px}#clock{left:max(18px,env(safe-area-inset-left));top:max(16px,env(safe-area-inset-top))}#time{font-size:32px}#best{font-size:15px;min-height:0}#pips i{width:9px;height:5px}#pips{gap:3px}#dash{left:50%;right:auto;top:max(26px,env(safe-area-inset-top));bottom:auto;width:132px;height:100px;transform:translateX(-50%)}#spd{font-size:58px;right:14px;bottom:26px}#unit{right:14px;bottom:0;font-size:15px}#gear{right:62px;font-size:16px;line-height:19px;min-width:20px}#say{top:32%}#tools{right:max(14px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top))}}
+@media(pointer:coarse) and (orientation:portrait){#dash{left:auto;right:16px;top:86px;transform:none}#map{top:104px}}
+@media(max-height:640px){#title{--m:min(calc(72vw/__LEN__),96px)}#title p.tag{margin-top:14px}.menu button{min-height:42px}.menu button.main{min-height:50px}.low{gap:12px}}
+@media(max-height:480px){#title,#pause{gap:10px;padding-top:16px;padding-bottom:12px}#title{--m:min(calc(72vw/__LEN__),72px)}#title p.tag{margin-top:14px;font-size:16px}.menu{grid-template-columns:1fr 1fr;width:min(560px,100%)}.menu button{min-height:44px;font-size:16px}.menu button.main{min-height:48px;font-size:19px}#pause{--m:34px}.low{gap:8px}}
+@media(orientation:portrait){#title{background:linear-gradient(180deg,rgba(13,10,8,.55),transparent 32%,transparent 46%,rgba(13,10,8,.78))}#title,#load{--m:calc(108vw/__LEN__)}.menu{width:100%}}
+@media(prefers-reduced-motion:reduce){#load,.menu button{transition:none}#say.in{animation-timing-function:steps(1)}}
+</style></head><body data-mode="load">
+<canvas id="gl"></canvas>
+<div id="load"><h1 class="mark"><span>__NAME__</span></h1><p id="stage">Waking up the forest</p><u><b id="bar"></b></u></div>
+<section id="title" hidden><div><h1 class="mark"><span>__NAME__</span></h1><p class="tag">Twelve dead lanterns. One forest road. Light them all.</p></div>
+<div class="low"><div class="menu"><button class="main" id="go">Drive</button><button data-photo>Photo mode</button><button data-opt="mood">Light <b></b></button><button data-opt="quality">Graphics <b></b></button><button data-opt="sound">Sound <b></b></button></div>
+<div class="hint keyonly"><span><i>WASD</i>Drive</span><span><i>Space</i>Slide</span><span><i>C</i>Camera</span><span><i>P</i>Photo</span><span><i>R</i>Back on road</span></div>
+<div class="hint padonly"><span><i>RT</i>Gas</span><span><i>LT</i>Brake</span><span><i>A</i>Slide, select</span><span><i>Y</i>Camera</span><span><i>X</i>Back on road</span><span><i>RB</i>Light</span><span><i>View</i>Photo</span><span><i>Menu</i>Pause</span></div></div></section>
+<div id="hud"><div id="clock"><div id="time"></div><div id="best"></div><div id="pips"></div></div><div id="say" role="status"></div><canvas id="map"></canvas>
+<div id="dash"><svg viewBox="0 0 232 176"><path d="M14 172 A104 150 0 0 1 218 60" stroke="rgba(13,10,8,.5)"/><path id="rev" pathLength="100" stroke-dasharray="0 200" d="M14 172 A104 150 0 0 1 218 60" stroke="#fff"/><path pathLength="100" stroke-dasharray="0 88 12 100" d="M14 172 A104 150 0 0 1 218 60" stroke="#e5261f" style="transform:translate(6px,-7px);stroke-width:3"/></svg><span id="spd">0</span><b id="gear">1</b><span id="unit">km/h</span></div></div>
+<div id="touch"><div id="pad"><span></span><div id="knob"></div></div><button class="ped" id="tHand">Slide</button><button class="ped" id="tBrk">Brake</button><button class="ped" id="tGas">Gas</button></div>
+<div id="tools"><button id="bCam" aria-label="Change camera"><svg class="ic" viewBox="0 0 24 24"><path d="M3 7h12v10H3zM15 11l6-4v10l-6-4"/></svg></button><button id="bReset" aria-label="Back to the road"><svg class="ic" viewBox="0 0 24 24"><path d="M5 5v5h5M5.6 10A7.5 7.5 0 1 1 5 15"/></svg></button><button id="bPhoto" aria-label="Photo mode"><svg class="ic" viewBox="0 0 24 24"><path d="M3 9V4h5M16 4h5v5M21 15v5h-5M8 20H3v-5"/><circle cx="12" cy="12" r="3.2"/></svg></button><button id="bPause" aria-label="Pause"><svg class="ic" viewBox="0 0 24 24"><path d="M8 5v14M16 5v14" stroke-width="4"/></svg></button></div>
+<div id="photo"><button id="bBack">Back to driving</button><button id="zin" aria-label="Zoom in"><svg class="ic" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button><button id="zout" aria-label="Zoom out"><svg class="ic" viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button></div>
+<section id="pause" hidden><h2 class="mark"><span>PAUSED</span></h2><div class="menu"><button class="main" id="resume">Resume</button><button id="restart">Restart run</button><button data-photo>Photo mode</button><button data-opt="mood">Light <b></b></button><button data-opt="quality">Graphics <b></b></button><button data-opt="sound">Sound <b></b></button></div></section>
+<!-- three.js r188 (MIT), bundled so the file runs offline -->
+<script>__THREE__</script>
+<script>
+"use strict";
+__GAME__
+</script></body></html>
