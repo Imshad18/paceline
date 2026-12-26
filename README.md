@@ -1,5 +1,7 @@
 # Paceline
 
+by Shadab
+
 A forest driving game that runs in the browser. Twelve dead lanterns stand along one dirt road. Drive the loop, light them all, beat your time.
 
 ![Paceline title screen](docs/title.jpg)

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>__TITLE__</title>
+<title>__TITLE__</title><meta name="author" content="Shadab">
 <meta name="claude:search" content="Paceline is a 3D forest driving game. Drive an oxblood shooting brake around a dirt loop through a dense autumn forest and light twelve roadside lanterns against the clock. Photoreal look with light shafts, falling leaves, live reflections, three kinds of light and a photo mode. Works with an Xbox controller, touch or keyboard.">
 <style>
 @font-face{font-family:Archivo;font-weight:100 900;font-stretch:62% 125%;src:url(data:font/woff2;base64,__FONT__) format("woff2")}
@@ -47,10 +47,10 @@ body[data-mode=photo] #photo{display:flex;gap:4px;position:fixed;left:26px;botto
 @media(max-height:480px){#title,#pause{gap:10px;padding-top:16px;padding-bottom:12px}#title{--m:min(calc(72vw/__LEN__),72px)}#title p.tag{margin-top:14px;font-size:16px}.menu{grid-template-columns:1fr 1fr;width:min(560px,100%)}.menu button{min-height:44px;font-size:16px}.menu button.main{min-height:48px;font-size:19px}#pause{--m:34px}.low{gap:8px}}
 @media(orientation:portrait){#title{background:linear-gradient(180deg,rgba(13,10,8,.55),transparent 32%,transparent 46%,rgba(13,10,8,.78))}#title,#load{--m:calc(108vw/__LEN__)}.menu{width:100%}}
 @media(prefers-reduced-motion:reduce){#load,.menu button{transition:none}#say.in{animation-timing-function:steps(1)}}
-</style></head><body data-mode="load">
+.by{margin:1.05em 0 0 .3em;font-size:clamp(17px,1.7vw,25px);font-weight:700;font-stretch:115%;line-height:1.1}</style></head><body data-mode="load">
 <canvas id="gl"></canvas>
-<div id="load"><h1 class="mark"><span>__NAME__</span></h1><p id="stage">Waking up the forest</p><u><b id="bar"></b></u></div>
-<section id="title" hidden><div><h1 class="mark"><span>__NAME__</span></h1><p class="tag">Twelve dead lanterns. One forest road. Light them all.</p></div>
+<div id="load"><div><h1 class="mark"><span>__NAME__</span></h1><div class="by">by Shadab</div></div><p id="stage">Waking up the forest</p><u><b id="bar"></b></u></div>
+<section id="title" hidden><div><div><h1 class="mark"><span>__NAME__</span></h1><div class="by">by Shadab</div></div><p class="tag">Twelve dead lanterns. One forest road. Light them all.</p></div>
 <div class="low"><div class="menu"><button class="main" id="go">Drive</button><button data-photo>Photo mode</button><button data-opt="mood">Light <b></b></button><button data-opt="quality">Graphics <b></b></button><button data-opt="sound">Sound <b></b></button></div>
 <div class="hint keyonly"><span><i>WASD</i>Drive</span><span><i>Space</i>Slide</span><span><i>C</i>Camera</span><span><i>P</i>Photo</span><span><i>R</i>Back on road</span></div>
 <div class="hint padonly"><span><i>RT</i>Gas</span><span><i>LT</i>Brake</span><span><i>A</i>Slide, select</span><span><i>Y</i>Camera</span><span><i>X</i>Back on road</span><span><i>RB</i>Light</span><span><i>View</i>Photo</span><span><i>Menu</i>Pause</span></div></div></section>
