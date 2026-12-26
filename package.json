@@ -3,10 +3,12 @@
   "version": "1.0.0",
   "private": true,
   "type": "module",
-  "scripts": { "build": "node build.mjs" },
+  "scripts": {
+    "build": "node build.mjs"
+  },
   "devDependencies": {
-    "@fontsource-variable/archivo": "",
-    "esbuild": "",
-    "three": ""
+    "@fontsource-variable/archivo": "6.0.0",
+    "esbuild": "0.28.2",
+    "three": "0.188.0"
   }
 }
